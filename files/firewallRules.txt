@@ -1,0 +1,31 @@
+// Lines starting with // are comments - they aren't used as firewall rules commands
+// The lines below show some rule examples
+//_______________________________________
+
+// Allow incoming HTTP traffic
+//New-NetFirewallRule -DisplayName 'Allow HTTP' -Direction Inbound -Protocol TCP -LocalPort 80 -Action Allow
+// Allow incoming HTTPS traffic
+//New-NetFirewallRule -DisplayName 'Allow HTTPS' -Direction Inbound -Protocol TCP -LocalPort 443 -Action Allow
+// The following rule blocks incoming Telnet traffic
+//New-NetFirewallRule -DisplayName 'Block Telnet' -Direction Inbound -Protocol TCP -LocalPort 23 -Action Block
+// Allow RDP only from a specific IP address
+//New-NetFirewallRule -DisplayName 'Allow RDP from Specific IP' -Direction Inbound -Protocol TCP -LocalPort 3389 -RemoteAddress 192.168.1.100 -Action Allow
+// This rule allows outbound FTP to a specific IP address
+//New-NetFirewallRule -DisplayName 'Allow FTP to Specific IP' -Direction Outbound -Protocol TCP -LocalPort 21 -RemoteAddress 203.0.113.10 -Action Allow
+// Block a specific application from making outbound connections
+//New-NetFirewallRule -DisplayName 'Block Outbound MyApp' -Direction Outbound -Program 'C:\Path\To\Application\MyApp.exe' -Action Block
+
+// Other
+//New-NetFirewallRule -DisplayName 'ExampleTCPOnPort8081' -Direction Inbound -Protocol TCP -LocalPort 8081 -Action Allow
+
+// End of examples
+// _______________
+
+// Rules for turning on PING response - comment out unnecessary language
+// Turn on PING response (for pc using PL locale)
+Enable-NetFirewallRule -DisplayName 'Diagnostyka podstawowych operacji sieciowych — żądanie echa ICMP (ruch przychodzący ICMPv4)'
+Enable-NetFirewallRule -DisplayName 'Diagnostyka podstawowych operacji sieciowych — żądanie echa ICMP (ruch przychodzący ICMPv6)'
+
+// Turn on PING response (for pc using EN locale)
+Enable-NetFirewallRule -DisplayName 'Core Networking Diagnostics - ICMP Echo Request (ICMPv4-In)'
+Enable-NetFirewallRule -DisplayName 'Core Networking Diagnostics - ICMP Echo Request (ICMPv6-In)'
